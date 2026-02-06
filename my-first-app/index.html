@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>나만 쓰는 가계부</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="lockScreen">
+  <h2>🔒 비밀번호</h2>
+  <input type="password" id="passwordInput">
+  <button id="unlockBtn" type="button">열기</button>
+</div>
+
+<div id="app">
+
+  <h1>🧾 나만 쓰는 가계부</h1>
+
+  <!-- 요약 -->
+  <div class="summary">
+    <div>입금<br><strong id="totalIncome">0원</strong></div>
+    <div>출금<br><strong id="totalExpense">0원</strong></div>
+    <div>잔액<br><strong id="balance">0원</strong></div>
+  </div>
+
+  <!-- 카드사 설정 -->
+  <details>
+    <summary>⚙️ 카드사 설정</summary>
+    <div class="setting-box">
+      <select id="cardCompany"></select>
+      <select id="billingDay"></select>
+      <button id="applyCard">적용</button>
+    </div>
+    <p id="cardInfo"></p>
+  </details>
+
+  <!-- 입력 -->
+  <h2>➕ 입·출금 입력</h2>
+  <div class="input-row">
+    <input type="number" id="amountInput" placeholder="금액">
+    <input type="date" id="dateInput">
+
+    <select id="typeInput">
+      <option value="expense">출금</option>
+      <option value="income">입금</option>
+    </select>
+
+    <select id="methodInput">
+      <option value="cash">현금</option>
+      <option value="check">체크</option>
+      <option value="credit">신용카드</option>
+    </select>
+
+    <input type="text" id="categoryInput" placeholder="사용처">
+    <button id="saveBtn">저장</button>
+  </div>
+
+  <!-- 달력 -->
+  <div class="calendar-header">
+    <button id="prevMonth">◀</button>
+    <span id="currentMonth"></span>
+    <button id="nextMonth">▶</button>
+  </div>
+
+  <p id="monthlyTotal"></p>
+  <div id="calendar"></div>
+
+  <h2>📋 날짜 상세</h2>
+  <ul id="dayDetail"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
